@@ -1,0 +1,4 @@
+N_POP=10
+N_GEN=4
+machine=Darwin
+date=2026-12-15 19:28:48

@@ -1,0 +1,8 @@
+# Data and expected results byte-identical: git must not convert line endings
+data/** -text
+expected/** -text
+*.xz binary
+*.gpkg binary
+*.nc binary
+*.xlsx binary
+*.png binary

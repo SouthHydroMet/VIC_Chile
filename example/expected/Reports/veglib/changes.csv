@@ -1,0 +1,16 @@
+"basin","class","name","umd_class","rarc_before","rmin_before","rarc_after","rmin_after","changes"
+"4703002",1,"Evergreen Needleleaf",1,182.36846,11.292949,60,150,TRUE
+"4703002",2,"Evergreen Broadleaf",2,182.36846,11.292949,60,150,TRUE
+"4703002",3,"Deciduous Needleleaf",3,182.36846,11.292949,60,150,TRUE
+"4703002",4,"Deciduous Broadleaf",4,182.36846,11.292949,60,150,TRUE
+"4703002",5,"Mixed Cover",5,182.36846,11.292949,60,140,TRUE
+"4703002",6,"Closed Shrublands",8,50,135,50,135,FALSE
+"4703002",7,"Open Shrublands",9,50,135,50,135,FALSE
+"4703002",8,"Woody Savannas",6,182.36846,11.292949,60,125,TRUE
+"4703002",9,"Savannas",7,40,125,40,125,FALSE
+"4703002",10,"Grasslands",10,25,110,25,50,TRUE
+"4703002",11,"Water Bodies",NA,0.1,0.1,0.1,0.1,FALSE
+"4703002",12,"Crop land (corn)",11,25,60,25,60,FALSE
+"4703002",13,"Urban Built-up",NA,0.1,0.1,0.1,0.1,FALSE
+"4703002",14,"Natural vegetation Mosaic",NA,42.5,100,42.5,100,FALSE
+"4703002",15,"Permanent Snow/ice",NA,0.1,0.1,0.1,0.1,FALSE

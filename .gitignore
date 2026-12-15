@@ -1,0 +1,48 @@
+# System and R
+.DS_Store
+.Rapp.history
+.Rhistory
+.RData
+.Rproj.user/
+*.tmp
+Rplots.pdf
+
+# SLURM job logs
+logs/
+
+# Reports written by the scripts when they run (regenerated). The reports of the forcing writer (cell table,
+# aggregation diagnostic, final check) moved to Build_Forcings with the scripts on 2026-12-14
+Reports/*
+/Figures/
+
+# Machine settings: each machine copies its Scripts/config/machine.env.<machine> to Scripts/config/machine.env
+Scripts/config/machine.env
+
+# Data of the calibration pipeline (shared apart: Dropbox, see Scripts/config/data_release_README.md). They live under
+# the repository root with these names, the layout the scripts expect (folders or links to them: no trailing slash).
+/01_Forcings_VIC
+/01_Forcings
+/02_SoilFiles
+/03_VegParams
+/04_Globals*
+/07_mizuRoute
+/08_Calibration/*
+!/08_Calibration/config/
+/fracs_as_dataframes
+/Kathy
+/_backup
+/Snowbands_CL_5bands_v2.txt
+/Basin_dates_to_run_v*.xlsx
+/Q_disponibilidad_WY_120cuencas.csv
+/MANIFEST_*.sha1
+/example/output/
+/example_calibration/output/
+
+# Binaries and build products (each machine builds its own; on the Mac in bin_mac/, never inside the source trees)
+/bin_mac
+*.o
+/mR/**/*.mod
+/VIC_4.1.2.g.mod/vicNl
+/VIC_4.1.2.g.mod/.depend
+# (route/bin/ is also in the .gitignore of mizuRoute; its make install creates it)
+/mR/mizuRoute-develop_reachflux/route/bin/

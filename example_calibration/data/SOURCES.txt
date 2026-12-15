@@ -1,0 +1,31 @@
+# make_calibration_example.R (md5 3a0b2a26b739ec0f57205ac2e11dec89), 2026-12-14, basin 12586001, forcings 2001-01-01 01:00 to 2006-12-31 22:00
+# <md5 of the source file>  <file of example_calibration/data built from it>
+452b964083008f2df8649236995c2497  01_Forcings_VIC/12586001/data_-53.125_-70.975.xz
+dbe57cc0dce78a7f021a7200fedf9184  01_Forcings_VIC/12586001/data_-53.125_-71.025.xz
+28fa96dd7c1486bf29cf21a16c89c141  01_Forcings_VIC/12586001/data_-53.125_-71.075.xz
+256271fcb010ddefd050cc2e3dcaf8bd  01_Forcings_VIC/12586001/data_-53.125_-71.125.xz
+5e73d25ff5985c20f864ab84fd3bdf09  01_Forcings_VIC/12586001/data_-53.175_-71.025.xz
+d27f2a03a111d8192c2665c52e760905  01_Forcings_VIC/12586001/data_-53.175_-71.075.xz
+3ba384a7398097d6de24c31e6f74227b  02_SoilFiles/12586001/SoilFile_-53.125_-70.975.txt
+e8994c768bea2a1d779798b3fefb31cd  02_SoilFiles/12586001/SoilFile_-53.125_-71.025.txt
+4f221eef1c02bacbdef939304b80f136  02_SoilFiles/12586001/SoilFile_-53.125_-71.075.txt
+a85f9530e2c9a47a3fbab215981b86a7  02_SoilFiles/12586001/SoilFile_-53.125_-71.125.txt
+0c0d4357861cea760b125aa7bf629ea5  02_SoilFiles/12586001/SoilFile_-53.175_-71.025.txt
+dcac402ef805c094b9856caeaef5bc6a  02_SoilFiles/12586001/SoilFile_-53.175_-71.075.txt
+3d1ddaa1013d56f67b0c0337c6b0f014  03_VegParams/12586001/VegLib_12586001.txt
+ae4abe351c62eb061c7ba643a84b67fa  03_VegParams/12586001/VegParam_-53.125_-70.975.txt
+96f18299d9a965c6a8f6d6c724192364  03_VegParams/12586001/VegParam_-53.125_-71.025.txt
+d3e209390aabb132b0724805130a1af1  03_VegParams/12586001/VegParam_-53.125_-71.075.txt
+220c205d4a6e27721579a232a85fe203  03_VegParams/12586001/VegParam_-53.125_-71.125.txt
+b3ef442fb406a7d40fa75d42b635e98b  03_VegParams/12586001/VegParam_-53.175_-71.025.txt
+8303979433105d9620f4789bd05cd939  03_VegParams/12586001/VegParam_-53.175_-71.075.txt
+1cf4ac672a49575e7106c66f3d44b1c6  Snowbands_CL_5bands_v2.txt
+67e35f6e15fee9bcf4b9681e26244343  07_mizuRoute/mR_nc_inputs/12586001/12586001_distr.control
+9f4196a2cdde17e9ec2c2baef09d70b9  07_mizuRoute/mR_nc_inputs/12586001/distr_param.default
+b706b6e9f107b86ff6a48b3d1a15410d  07_mizuRoute/mR_nc_inputs/12586001/mapping_12586001.nc
+2c62c6012a754b0ed5c49b467dc8faa6  07_mizuRoute/mR_nc_inputs/12586001/ntopo_12586001.nc
+28d5c832a5870cb6d82439ea4a40541a  08_Calibration/common/12586001/PC1.csv
+839740fc454e0d88fe618aa3a30e2313  08_Calibration/common/12586001/bedrock_12586001.csv
+262ef5e3658d3344cfb43d377597784d  08_Calibration/common/12586001/pixel_12586001.csv
+b0e41d00cbed0b9dcc0a7858b33ea142  08_Calibration/common/12586001/obs_basin_daily_12586001.csv
+f085e4368c31a984b8331f1644ef01ce  08_Calibration/common/12586001/et_pixel_8day_12586001.csv

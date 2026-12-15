@@ -1,0 +1,33 @@
+# VIC output variables of the final run with every output
+# (Scripts/final/run_final_best.sh). The list covers what the snow
+# and water-balance analyses of the thesis use (Snow_Signatures.R and
+# BSA.R). One per line; '#' = comment.
+OUT_PREC
+OUT_RUNOFF
+OUT_BASEFLOW
+OUT_PET_SATSOIL
+OUT_PET_H2OSURF
+OUT_PET_SHORT
+OUT_PET_TALL
+OUT_PET_NATVEG
+OUT_PET_VEGNOCR
+OUT_EVAP
+OUT_EVAP_BARE
+OUT_EVAP_CANOP
+OUT_TRANSP_VEG
+OUT_SWE
+OUT_SNOW_COVER
+OUT_AIR_TEMP
+OUT_SOIL_MOIST
+OUT_SURF_TEMP
+OUT_SNOW_MELT
+OUT_RAINF
+OUT_SNOWF
+OUT_SUB_SURFACE
+OUT_SUB_BLOWING
+OUT_SUB_SNOW
+OUT_SUB_CANOP
+OUT_SNOW_DEPTH
+OUT_SWE_BAND
+OUT_SNOW_DEPTH_BAND
+OUT_SNOW_MELT_BAND

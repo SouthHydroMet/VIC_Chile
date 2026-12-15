@@ -1,0 +1,5 @@
+# Tier 1: VB >= 2000 -> CPUS=96 PARTITION=cpu2025 TIME<=24h, links up to 4 (make_ga_manifest.R, 2026-12-14)
+11147001
+11308001
+10503001
+9420001

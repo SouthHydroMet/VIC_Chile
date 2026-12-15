@@ -1,0 +1,7 @@
+Generated on 2026-12-15 on Ruis-MacBook-Air.local (aarch64-apple-darwin23), R version 4.6.1 (2026-06-24).
+Packages: sf 1.1.2, ncdf4 1.24, readxl 1.5.0.1, lubridate 1.9.5.
+GEOS 3.13.0, GDAL 3.8.5, PROJ 9.5.1; netCDF ncdf4_1.24_20250325 | underlying netcdf library version 4.9.2 of Apr  8 2026 20:56:40 $.
+Scripts (md5):
+  fix_mizuroute.R e12abb1f6444adf5a37566bd36c90858
+  fix_veglib.R 3bc11e70173e3826c8e768eebea387c0
+  veglib_defaults.R fb960feea34a8bfb6c7e3c9d4accb6a6
