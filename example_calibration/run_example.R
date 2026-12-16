@@ -15,13 +15,18 @@
 #      generations, on CORES cores.
 #   3. Runs the final simulation of the best parameter set with every output (Scripts/final/run_final_best.sh) and its
 #      metrics in each period.
-#   4. Compares with expected/GA/<EXPERIMENT>/: the objective of every evaluated parameter set, the best parameters and the
-#      final metrics, within TOL. Ends with RESULT: PASS or RESULT: FAIL; detail in output/verification.md.
+#   4. Compares with expected/GA/<EXPERIMENT>/ (made on Linux x86-64): the parameter sets evaluated by the GA and the
+#      best parameters must be the same (10 significant digits; relative 1e-10); the objective of every evaluation,
+#      the final metrics and the daily streamflow within TOL. TOL is 1e-4 because the math library of each platform
+#      (exp, log, pow) differs in the last bit of some results, and the iterative energy balance of VIC carries that
+#      to ~1e-5 (on a Mac, up to 6e-5); on Linux x86-64 the differences are ~0. Ends with RESULT: PASS or RESULT: FAIL;
+#      detail in output/verification.md. (2026-12-15: TOL 1e-6 -> 1e-4, expected results from Linux x86-64.)
 #
 # Usage (from the repository root; VIC and mizuRoute built and Scripts/config/machine.env in place):
 #   Rscript example_calibration/run_example.R
 # Environment variables: EXPERIMENT (default E1_Q_dist; any of Scripts/experiments/), N_POP (10), N_GEN (4),
-#   CORES (default 4), TOL (1e-6), UPDATE_EXPECTED=1 (rewrite expected/GA/<EXPERIMENT>/ with this run).
+#   CORES (default 4), TOL (1e-4), UPDATE_EXPECTED=1 (rewrite expected/GA/<EXPERIMENT>/ with this run; the platform
+#   is recorded in its settings.txt).
 # Packages: those of the pipeline (README of the repository).
 # ============================================================
 
@@ -34,7 +39,8 @@ BASIN <- "12586001"
 FORC_FIRST <- "2001-01-01 01:00"; FORC_LAST <- "2006-12-31 22:00"   # those of Scripts/make_calibration_example.R
 EXPERIMENT <- Sys.getenv("EXPERIMENT", "E1_Q_dist")
 N_POP <- as.integer(Sys.getenv("N_POP", "10")); N_GEN <- as.integer(Sys.getenv("N_GEN", "4"))
-CORES <- as.integer(Sys.getenv("CORES", "4")); TOL <- as.numeric(Sys.getenv("TOL", "1e-6"))
+CORES <- as.integer(Sys.getenv("CORES", "4")); TOL <- as.numeric(Sys.getenv("TOL", "1e-4"))
+TOL_PAR <- 1e-10   # best parameters: the same doubles (the CSV round trip leaves ~1e-15)
 UPDATE <- Sys.getenv("UPDATE_EXPECTED") == "1"
 DATA <- file.path(HERE, "data"); OUT <- file.path(HERE, "output"); EXP_DIR <- file.path(HERE, "expected", "GA", EXPERIMENT)
 t0 <- Sys.time()
@@ -109,8 +115,9 @@ if (UPDATE) {
   write.csv(ev, file.path(EXP_DIR, "evaluations.csv"), row.names = FALSE)
   file.copy(file.path(B, "results", "best_params.csv"), EXP_DIR)
   file.copy(file.path(B, "final", c("metrics_wide.csv", "reproducibility.txt", "Q_daily_full.csv")), EXP_DIR)
-  writeLines(c(sprintf("N_POP=%d", N_POP), sprintf("N_GEN=%d", N_GEN), sprintf("machine=%s", Sys.info()[["sysname"]]),
-               sprintf("date=%s", format(Sys.time(), "%F %T"))), file.path(EXP_DIR, "settings.txt"))
+  writeLines(c(sprintf("N_POP=%d", N_POP), sprintf("N_GEN=%d", N_GEN), sprintf("platform=%s", R.version$platform),
+               sprintf("R=%s", R.version.string), sprintf("date=%s", format(Sys.time(), "%F %T"))),
+             file.path(EXP_DIR, "settings.txt"))
   cat("   expected/GA/", EXPERIMENT, " rewritten with this run\n", sep = "")
 }
 if (!dir.exists(EXP_DIR)) stop("No expected results for ", EXPERIMENT, " (run with UPDATE_EXPECTED=1 to create them)")
@@ -130,7 +137,7 @@ add("every expected parameter set evaluated", !anyNA(i), sprintf("%d of %d found
 add("objective of each evaluation", !anyNA(i) && all(d_obj <= TOL, na.rm = TRUE), sprintf("max |difference| %.3g (TOL %g)", max(d_obj, na.rm = TRUE), TOL))
 eb <- read.csv(file.path(EXP_DIR, "best_params.csv")); j <- match(eb$parameter, cur$best$parameter)
 d_par <- abs(cur$best$value[j] - eb$value) / pmax(abs(eb$value), 1e-12)
-add("best parameters", !anyNA(j) && all(d_par <= TOL), sprintf("max relative difference %.3g", max(d_par)))
+add("best parameters", !anyNA(j) && all(d_par <= TOL_PAR), sprintf("max relative difference %.3g (%g)", max(d_par), TOL_PAR))
 ef <- read.csv(file.path(EXP_DIR, "metrics_wide.csv")); k <- match(ef$period, cur$final$period)
 num <- intersect(c("OF", "fitness", "KGE_Q", "KGEinv_Q", "NSE_Q", "PBIAS_Q", "ESP_ET"), names(ef))
 d_fin <- abs(as.matrix(cur$final[k, num]) - as.matrix(ef[, num]))

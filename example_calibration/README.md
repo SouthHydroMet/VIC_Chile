@@ -46,10 +46,11 @@ the result does not depend on it.
    every cell, aggregates the runoff, routes it with mizuRoute and computes the metrics at the outlet.
 3. Runs the best parameter set again with every output (`Scripts/final/run_final_best.sh`) and computes the metrics in
    each period.
-4. Compares with `expected/GA/<EXPERIMENT>/`, within `TOL` (default 1e-6):
-   - every parameter set of the expected run was evaluated, with the same objective;
-   - the best parameters;
-   - the final metrics in each period and the daily simulated streamflow;
+4. Compares with `expected/GA/<EXPERIMENT>/`:
+   - every parameter set of the expected run was evaluated (the same trajectory of the GA), with the same objective
+     within `TOL` (default 1e-4);
+   - the same best parameters (relative 1e-10);
+   - the final metrics in each period and the daily simulated streamflow, within `TOL`;
    - the final run gives the same fitness as the calibration.
 
 The results stay in `output/08_Calibration/GA/<EXP_FOLDER>/12586001/` (`results/` of the GA, `final/` of the final
@@ -61,7 +62,10 @@ run), the logs in `output/logs/` and the comparison in `output/verification.md`.
 and records in `data/SOURCES.txt` the md5 of every source file. The forcing files keep the lines of 2001-2006 of the
 full files unchanged (xz-compressed); the streamflow and ET files are cut to those years; the rest are copies.
 
-The expected results were made on a Mac (Apple M-series, macOS, R 4.6), with VIC and mizuRoute built by
-`Scripts/config/build_mac_binaries.sh`: gcc without fused multiply-add, which computes as a Linux x86-64 build. Another
-compiler, processor or math library can change the last digits; the comparison allows `TOL`. A build with fused
-multiply-add (the default of compilers on ARM processors) changes the objectives in the 5th or 6th digit, beyond `TOL`.
+The expected results were made on Linux x86-64 (Linux Mint 22.3, based on Ubuntu 24.04; the gcc and gfortran of the system), with VIC and
+mizuRoute built as in [docs/calibration.md](../docs/calibration.md#building-the-models); `settings.txt` records the
+platform and the version of R. Another platform gives the same trajectory of the GA and the same best parameters, but
+its math library (`exp`, `log`, `pow`) differs in the last bit of some results, and VIC, which solves the energy
+balance iteratively up to a tolerance, carries that to about 1e-5 in the objectives. On a Mac (Apple Silicon,
+`Scripts/config/build_mac_binaries.sh`) the objectives, metrics and streamflow differ by up to 6e-5, so `TOL` is 1e-4;
+an error in the data or the scripts changes the trajectory of the GA or the objectives by far more.

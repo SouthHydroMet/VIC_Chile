@@ -16,8 +16,10 @@
 #   the final null, into a 20-byte field, which a fortified build stops at the start.
 # - mizuRoute with gfortran, the "fast" mode of its Makefile (-O3).
 # - -ffp-contract=off in both: no fused multiply-add, as in a Linux x86-64
-#   build. With it the Mac computes like the clusters where the thesis ran;
-#   without it the objectives change in the 5th or 6th digit.
+#   build (gcc on ARM fuses by default, which changes the objectives in the 5th
+#   or 6th digit). The math library of macOS still differs from that of Linux in
+#   the last bit of some results: the calibration example matches the expected
+#   results of Linux within its tolerance (example_calibration/README.md).
 #
 # Usage: bash Scripts/config/build_mac_binaries.sh [vic] [mizuroute]
 #        (without arguments: both)
