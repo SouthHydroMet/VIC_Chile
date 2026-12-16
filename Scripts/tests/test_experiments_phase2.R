@@ -87,7 +87,7 @@ if (cmd == "preflight") {
   check(all(env$INIT_MOIST_FROM_DEPTH == "1"), "the 4 with INIT_MOIST_FROM_DEPTH=1")
 
   cat("\n== P0.2 Formulas (metrics_lib.R)\n")
-  set.seed(20261206)
+  set.seed(981983103)
   obs <- rgamma(800, shape = 1.5, rate = 0.3)
   sim <- pmax(0.01, 0.9 * obs * exp(rnorm(800, 0, 0.3)) + rnorm(800, 0.5, 0.4))
   my_kge <- function(o, s, var) {

@@ -292,7 +292,9 @@ with_lock <- function(lock_name, expr) {
   lock_dir <- file.path(eval_root, "registry", lock_name)
   repeat {
     if (dir.create(lock_dir, showWarnings = FALSE)) break
-    Sys.sleep(runif(1, 0.02, 0.10))
+    # A wait of 0.02-0.10 s that differs between processes, without random numbers: the generator belongs to the
+    # optimizer (seed 981983103) and nothing else uses it.
+    Sys.sleep(0.02 + (Sys.getpid() %% 9) / 100)
   }
   on.exit(unlink(lock_dir, recursive = TRUE, force = TRUE), add = TRUE)
   force(expr)

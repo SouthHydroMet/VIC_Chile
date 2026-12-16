@@ -52,6 +52,7 @@ export ROOT_DIR LC_ALL=C
 
 MODE="${MODE:-sim}"
 SEED="${SEED:-981983103}"
+RANDOM=981983103   # "random" cuts: $RANDOM with the seed of the project
 BASIN="${BASIN:-12930001}"
 OUT="${OUT:-${ROOT_DIR}/08_Calibration/GA/TEST_resume_${MODE}}"
 TESTER="${SCRIPTS_DIR}/tests/test_ga_resume.R"

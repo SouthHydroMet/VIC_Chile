@@ -32,7 +32,9 @@ if (args[1] == "trial") {
   u <- (v - lo) / (hi - lo)
   t <- seq(0.2, 0.8, length.out = length(u))
   f <- -sum((u - t)^2) + 0.05 * sum(cos(6 * pi * (u - t)))
-  Sys.sleep(runif(1, 0, 0.15))
+  # A duration that differs between trials (0-0.15 s), derived from the parameters and without random numbers: each
+  # trial is a new R process, and every random number of the project comes from the seed 981983103
+  Sys.sleep(0.15 * ((sum(u) * 1e4) %% 1))
   fail <- (u[1] > 0.9 && u[2] > 0.6) || u[3] > as.numeric(Sys.getenv("SIM_FAIL_U3", "Inf"))
   writeLines(if (fail) "failed_simulated" else "ok", file.path(run_dir, "status.txt"))
   if (!fail) {

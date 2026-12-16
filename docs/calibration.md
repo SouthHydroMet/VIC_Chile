@@ -114,6 +114,10 @@ are in `Scripts/hpc/ga/` and its results in `08_Calibration/GA/<EXP>/<basin>/`. 
 preparation (`Scripts/hpc/dds/`): it will use the same trial, experiments, parameters, seed and record of evaluations,
 with its results in `08_Calibration/DDS/<EXP>/<basin>/`.
 
+Every random draw of the repository uses the seed 981983103: the optimizers in every basin and the random data of the
+tests. Nothing else draws random numbers (the waits between processes are derived from the process id or the
+parameters), so the generator belongs to the optimizer.
+
 `Scripts/hpc/common/` holds what any optimizer uses on a cluster: `prepare_basin_job.sh` (inputs of a basin to the local disk
 of the node, Globals files, configuration of mizuRoute), `check_inputs.sh` (checks of the inputs on a new machine) and
 `export_results.sh` (packs the results of an experiment).
