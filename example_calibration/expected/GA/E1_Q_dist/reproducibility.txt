@@ -1,2 +1,2 @@
-fitness_calibration=0.0710801961
-fitness_final=0.0710801961
+fitness_calibration=0.0710798273
+fitness_final=0.0710798273
